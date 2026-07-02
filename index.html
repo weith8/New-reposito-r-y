@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>投资看板入口</title>
+  <meta name="theme-color" content="#2563eb">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="投资看板">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --panel: #fff;
+      --soft: #f1f5f9;
+      --text: #172033;
+      --muted: #5f6b7a;
+      --line: #dde3ea;
+      --blue: #2563eb;
+      --amber: #b45309;
+      --red: #b42318;
+      --shadow: 0 10px 30px rgba(25, 32, 45, .08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.5;
+    }
+
+    .page {
+      width: min(1160px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 40px;
+    }
+
+    .hero,
+    .card,
+    .note {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero {
+      padding: 22px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 28px;
+      line-height: 1.25;
+      letter-spacing: 0;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      background: #fff;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .card {
+      display: flex;
+      min-height: 330px;
+      flex-direction: column;
+      padding: 16px;
+    }
+
+    .time {
+      color: var(--blue);
+      font-size: 22px;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+
+    .card h2 {
+      margin: 10px 0 8px;
+      font-size: 19px;
+      line-height: 1.3;
+    }
+
+    .summary {
+      margin: 0;
+      color: #334155;
+      font-size: 14px;
+    }
+
+    .details {
+      display: grid;
+      gap: 8px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .details li {
+      padding: 8px 10px;
+      border: 1px solid #edf2f7;
+      border-radius: 8px;
+      background: var(--soft);
+      color: #334155;
+      font-size: 13px;
+    }
+
+    .open {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 42px;
+      margin-top: auto;
+      border-radius: 8px;
+      background: var(--blue);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 900;
+      text-decoration: none;
+    }
+
+    .risk {
+      border-color: #fecaca;
+      background: #fff1f2;
+      color: var(--red);
+    }
+
+    .note {
+      margin-top: 18px;
+      padding: 14px;
+      color: #713f12;
+      background: #fffbeb;
+      border-color: #fde68a;
+      font-size: 13px;
+    }
+
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+      .card { min-height: 0; }
+    }
+
+    @media (max-width: 520px) {
+      .page { width: min(100% - 20px, 520px); padding-top: 12px; }
+      .hero, .card { padding: 14px; }
+      h1 { font-size: 23px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <h1>投资看板入口</h1>
+      <div class="meta">
+        <span class="badge">工作日 09:00 / 14:40 / 18:00</span>
+        <span class="badge">生成：2026/07/02 22:33</span>
+      </div>
+    </section>
+
+    <section class="grid">
+      
+        <article class="card">
+          <div class="time">09:00</div>
+          <h2>国际AI与A股早报</h2>
+          <div class="meta">
+            <span class="badge">2026-07-02</span>
+            <span class="badge risk">风险：中高</span>
+          </div>
+          <p class="summary">AI半导体在二季度大涨后进入分化阶段，短线受利率、就业和特朗普关税/能源政策扰动；中长期主线仍集中在AI算力、电力、数据中心、出口管制合规和企业级AI生产力兑现。</p>
+          <ul class="details">
+            <li>10 条国际/AI/政策资讯</li><li>3 个A股观察</li>
+          </ul>
+          <a class="open" href="daily_news_dashboard.html">打开看板</a>
+        </article>
+      
+        <article class="card">
+          <div class="time">14:40</div>
+          <h2>A股尾盘选股观察</h2>
+          <div class="meta">
+            <span class="badge">2026-07-02</span>
+            <span class="badge risk">风险：偏高</span>
+          </div>
+          <p class="summary">尾盘选股只适合做次日观察清单，不适合在极端波动中追高。今日A股科技成长主线集中杀估值，尾盘应优先关注相对强度、流动性、资金承接和失效条件，而不是单纯看涨幅。</p>
+          <ul class="details">
+            <li>3 条尾盘主线</li><li>3 个尾盘观察</li>
+          </ul>
+          <a class="open" href="a_share_late_dashboard.html">打开看板</a>
+        </article>
+      
+        <article class="card">
+          <div class="time">18:00</div>
+          <h2>A股收盘复盘</h2>
+          <div class="meta">
+            <span class="badge">2026-07-02</span>
+            <span class="badge risk">风险：偏高</span>
+          </div>
+          <p class="summary">今日A股低开低走，科技成长主线集中杀估值，资金转向贵金属、公用事业、创新药和人形机器人等防守或事件驱动方向。明日重点不是急着抄底算力和半导体，而是观察核心赛道是否缩量止跌，以及逆势板块是否有持续性。</p>
+          <ul class="details">
+            <li>3 条强势主线</li><li>3 个明日观察</li>
+          </ul>
+          <a class="open" href="a_share_close_dashboard.html">打开看板</a>
+        </article>
+      
+    </section>
+
+    <p class="note">以上内容为公开资讯整理和市场情景分析，不构成个性化投资建议，不保证收益，也不替代你的风险判断。</p>
+  </main>
+</body>
+</html>

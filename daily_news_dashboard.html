@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>今日AI产业链与国际风险资讯简报 | 2026-07-02</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f6f7f9;
+      --panel: #ffffff;
+      --panel-soft: #f1f5f9;
+      --text: #172033;
+      --muted: #5f6b7a;
+      --line: #dde3ea;
+      --blue: #2563eb;
+      --cyan: #0f766e;
+      --green: #15803d;
+      --amber: #b45309;
+      --red: #b42318;
+      --purple: #6d28d9;
+      --shadow: 0 10px 30px rgba(25, 32, 45, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.5;
+    }
+
+    a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .page {
+      width: min(1440px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 24px 0 40px;
+    }
+
+    .topbar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 20px;
+      align-items: start;
+      padding: 22px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 26px;
+      line-height: 1.25;
+      letter-spacing: 0;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge.risk {
+      border-color: #fecaca;
+      background: #fff1f2;
+      color: var(--red);
+    }
+
+    .stance {
+      margin: 14px 0 0;
+      max-width: 920px;
+      color: #303a49;
+      font-size: 15px;
+    }
+
+    .scorebox {
+      min-width: 178px;
+      padding: 14px;
+      border-radius: 8px;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      text-align: center;
+    }
+
+    .scorebox span {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .scorebox strong {
+      display: block;
+      margin-top: 4px;
+      color: var(--amber);
+      font-size: 24px;
+      line-height: 1.2;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      display: grid;
+      grid-template-columns: minmax(220px, 360px) minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+      margin-top: 18px;
+      padding: 12px;
+      background: rgba(246, 247, 249, 0.96);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      backdrop-filter: blur(8px);
+    }
+
+    .search {
+      width: 100%;
+      min-height: 40px;
+      padding: 9px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button {
+      min-height: 36px;
+      padding: 7px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      color: #243044;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:hover {
+      border-color: #93c5fd;
+      background: #eff6ff;
+    }
+
+    button.active {
+      border-color: var(--blue);
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .result-count {
+      color: var(--muted);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 340px;
+      gap: 18px;
+      margin-top: 18px;
+      align-items: start;
+    }
+
+    .section-title {
+      margin: 0 0 12px;
+      font-size: 18px;
+      line-height: 1.3;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .card,
+    .side-panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      min-height: 360px;
+      padding: 16px;
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+
+    .id {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .category {
+      display: inline-flex;
+      align-items: center;
+      max-width: 100%;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #ecfeff;
+      color: var(--cyan);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .date {
+      color: var(--muted);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      line-height: 1.35;
+      letter-spacing: 0;
+    }
+
+    .summary {
+      margin: 0 0 14px;
+      color: #344155;
+      font-size: 14px;
+    }
+
+    .field {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #eef2f6;
+    }
+
+    .field-label {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .field-value {
+      color: #293548;
+      font-size: 13px;
+    }
+
+    .assets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .asset-chip {
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--panel-soft);
+      color: #364152;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .card-foot {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+      padding-top: 14px;
+    }
+
+    .confidence {
+      border-color: #bbf7d0;
+      background: #f0fdf4;
+      color: var(--green);
+    }
+
+    .horizon {
+      border-color: #ddd6fe;
+      background: #f5f3ff;
+      color: var(--purple);
+    }
+
+    .source {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .sidebar {
+      display: grid;
+      gap: 14px;
+    }
+
+    .side-panel {
+      padding: 16px;
+    }
+
+    .side-panel h2 {
+      margin: 0 0 10px;
+      font-size: 17px;
+      line-height: 1.3;
+    }
+
+    .list {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .list li {
+      padding: 10px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border: 1px solid #edf2f7;
+      color: #334155;
+      font-size: 13px;
+    }
+
+    .stock-panel {
+      display: none;
+    }
+
+    .stock-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .stock-card {
+      padding: 12px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border: 1px solid #edf2f7;
+    }
+
+    .stock-title {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: flex-start;
+      margin-bottom: 8px;
+    }
+
+    .stock-name {
+      color: #182230;
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .stock-code {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .stock-status {
+      display: inline-flex;
+      margin-bottom: 8px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: #3730a3;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .stock-score {
+      display: inline-flex;
+      margin: 0 0 8px 6px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid #bbf7d0;
+      background: #f0fdf4;
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .stock-field {
+      margin: 7px 0 0;
+      color: #334155;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .stock-field strong {
+      color: #64748b;
+    }
+
+    .stock-criteria {
+      margin-top: 9px;
+      padding-top: 9px;
+      border-top: 1px solid #edf2f7;
+    }
+
+    .empty {
+      display: none;
+      padding: 30px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .disclaimer {
+      margin-top: 18px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #713f12;
+      font-size: 13px;
+    }
+
+    @media (max-width: 1100px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 860px) {
+      .page {
+        width: min(100% - 20px, 760px);
+        padding-top: 12px;
+      }
+
+      .topbar,
+      .toolbar {
+        grid-template-columns: 1fr;
+      }
+
+      .scorebox {
+        text-align: left;
+      }
+
+      .cards,
+      .sidebar {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      h1 {
+        font-size: 22px;
+      }
+
+      .topbar,
+      .card,
+      .side-panel {
+        padding: 14px;
+      }
+
+      .toolbar {
+        position: static;
+      }
+
+      .card-head,
+      .card-foot {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="topbar" aria-label="简报概览">
+      <div>
+        <h1>今日AI产业链与国际风险资讯简报</h1>
+        <div class="meta">
+          <span class="badge">2026-07-02</span>
+          <span class="badge">北京时间</span>
+          <span class="badge">生成：2026/07/02 22:33</span>
+        </div>
+        <p class="stance">AI半导体在二季度大涨后进入分化阶段，短线受利率、就业和特朗普关税/能源政策扰动；中长期主线仍集中在AI算力、电力、数据中心、出口管制合规和企业级AI生产力兑现。</p>
+      </div>
+      <div class="scorebox" aria-label="今日风险等级">
+        <span>今日风险等级</span>
+        <strong>中高</strong>
+      </div>
+    </section>
+
+    <section class="toolbar" aria-label="筛选工具">
+      <input class="search" id="searchInput" type="search" placeholder="搜索标题、摘要、资产或来源">
+      <div class="filters" id="categoryFilters"></div>
+      <div class="result-count" id="resultCount"></div>
+    </section>
+
+    <section class="layout">
+      <div>
+        <h2 class="section-title">今日最重要的10条资讯</h2>
+        <div class="cards" id="cards"></div>
+        <div class="empty" id="emptyState">没有匹配的资讯，请调整筛选或搜索词。</div>
+      </div>
+
+      <aside class="sidebar" aria-label="投资观察与风险控制">
+        <section class="side-panel">
+          <h2>投资机会观察</h2>
+          <ul class="list" id="opportunities"></ul>
+        </section>
+        <section class="side-panel stock-panel" id="aSharePanel">
+          <h2>A股个股观察</h2>
+          <div class="stock-grid" id="aShareStocks"></div>
+        </section>
+        <section class="side-panel">
+          <h2>避险与风险控制</h2>
+          <ul class="list" id="hedges"></ul>
+        </section>
+        <section class="side-panel">
+          <h2>未来24-72小时关注</h2>
+          <ul class="list" id="watchlist"></ul>
+        </section>
+      </aside>
+    </section>
+
+    <p class="disclaimer">以上内容为公开资讯整理和市场情景分析，不构成个性化投资建议，不保证收益，也不替代你自己的风险评估。</p>
+  </main>
+
+  <script type="application/json" id="briefData">{"brief_date":"2026-07-02","timezone":"北京时间","title":"今日AI产业链与国际风险资讯简报","risk_level":"中高","stance":"AI半导体在二季度大涨后进入分化阶段，短线受利率、就业和特朗普关税/能源政策扰动；中长期主线仍集中在AI算力、电力、数据中心、出口管制合规和企业级AI生产力兑现。","items":[{"id":1,"date":"2026-07-01","category":"AI产业链/半导体市场","headline":"半导体板块创近30年来最佳季度，AI交易继续主导风险偏好","summary":"Axios称半导体板块二季度涨幅创近30年来最佳表现，AI芯片需求和数据中心资本开支仍是核心驱动。","investment_angle":"短线关注强趋势龙头的回调承接；中长期AI芯片、先进封装、HBM和AI网络仍是主线。","risk_or_hedge":"涨幅过快后估值拥挤，若利率上行或订单指引不及预期，回撤会比基本面变化更快。","assets":"Nvidia、Broadcom、Micron、半导体ETF、纳指","horizon":"短中期","confidence":"高","source":"Axios","url":"https://www.axios.com/2026/07/01/semiconductors-stocks-ai-stock-market-rally"},{"id":2,"date":"2026-07-01","category":"AI产业链/芯片风险","headline":"AI芯片股分化加剧，半导体涨势存在隐藏风险","summary":"MarketWatch指出，AI半导体涨势内部已出现分化，部分公司走势落后，市场开始重新审视盈利兑现和估值扩张空间。","investment_angle":"资金可能从泛AI概念转向订单确定、现金流强、供应链地位稳的龙头。","risk_or_hedge":"避免把行业beta误认为个股alpha，高估值、低盈利兑现公司更容易被资金抛售。","assets":"AI芯片、ASIC、半导体设备、成长股","horizon":"短期","confidence":"中高","source":"MarketWatch","url":"https://www.marketwatch.com/story/chip-stocks-are-having-a-banner-year-these-charts-show-a-hidden-risk-to-the-ai-fueled-rally-c9a5895d"},{"id":3,"date":"2026-07-01","category":"AI产业链/电力能源","headline":"Google AI扩张继续推高电力、水和排放压力","summary":"Axios称Google环境报告显示AI基础设施扩张让电力、水和温室气体排放升至高位，数据中心能耗约束继续显性化。","investment_angle":"电力设备、公用事业、液冷、储能、备用电源和数据中心能效管理具备中长期需求。","risk_or_hedge":"数据中心审批、能源成本和ESG压力可能抬高云厂商资本开支门槛。","assets":"电力设备、公用事业、液冷、数据中心REIT、云计算","horizon":"中长期","confidence":"高","source":"Axios","url":"https://www.axios.com/2026/06/30/google-ai-boom-emissions-power-use"},{"id":4,"date":"2026-07-01","category":"AI产业链/出口管制","headline":"台湾AI硬件走私调查升温，Nvidia高端服务器链条受关注","summary":"WSJ称台湾检方调查含Nvidia高端芯片的Super Micro服务器未经授权流向中国，AI硬件合规风险上升。","investment_angle":"合规追踪、供应链审计、出口管制替代方案和本地化AI服务器供应链的重要性提高。","risk_or_hedge":"相关企业可能面临订单延迟、监管审查、罚款和估值折价。","assets":"Nvidia、Super Micro、台湾供应链、AI服务器、出口管制","horizon":"短中期","confidence":"中高","source":"Wall Street Journal","url":"https://www.wsj.com/tech/taiwan-steps-up-probe-into-ai-hardware-smuggling-2baa6e40"},{"id":5,"date":"2026-07-01","category":"AI产业链/AI生产力","headline":"美联储主席Warsh称企业正加速用AI提升生产率","summary":"WSJ报道，Warsh认为AI正在帮助美国企业提高生产率，这也是经济韧性和政策判断中的新变量。","investment_angle":"企业AI应用、自动化软件、网络安全、数据基础设施和AI咨询落地场景值得继续跟踪。","risk_or_hedge":"生产率叙事若不能转化为利润率提升，软件股估值会承压。","assets":"企业软件、AI应用、网络安全、云服务、生产率主题","horizon":"中期","confidence":"中高","source":"Wall Street Journal","url":"https://www.wsj.com/livecoverage/stock-market-today-dow-sp-500-nasdaq-07-01-2026/card/fed-s-warsh-says-ai-is-helping-to-boost-productivity-Q5gZG3DRLEnYd9LGwjKb"},{"id":6,"date":"2026-07-01","category":"国际/美联储","headline":"Warsh式沟通降低前瞻指引，利率波动风险上升","summary":"WSJ称新任美联储主席Kevin Warsh减少明确前瞻指引，部分投资者担心债券和股票波动上升。","investment_angle":"短线现金流稳健、低估值、短久期资产相对占优；利率敏感成长股需要更严格仓位管理。","risk_or_hedge":"高久期科技股、房地产、高杠杆资产对利率预期反复最敏感。","assets":"美债、美元、纳指、成长股、黄金","horizon":"短期","confidence":"中高","source":"Wall Street Journal","url":"https://www.wsj.com/livecoverage/stock-market-today-dow-sp-500-nasdaq-06-30-2026/card/fed-chairman-kevin-warsh-is-making-some-investors-nervous-cd0gmXyLIYXtUlatCb5T"},{"id":7,"date":"2026-07-01","category":"国际/就业宏观","headline":"ADP就业数据偏弱，市场重新评估美国经济韧性","summary":"AP称美国私营部门就业增长弱于预期，投资者在AI股反弹和经济放缓信号之间重新定价。","investment_angle":"若就业转弱压低利率预期，成长股短线可能受益；防守行业和高质量债券也会获得配置需求。","risk_or_hedge":"就业走弱若演变为盈利下修，股市反弹会缺乏基本面支撑。","assets":"美债、美元、纳指、消费股、防守股","horizon":"短期","confidence":"高","source":"AP","url":"https://apnews.com/article/bc54f1a9d552e07e5d9d8cf50c127b48"},{"id":8,"date":"2026-07-01","category":"特朗普/贸易政策","headline":"特朗普数字服务税关税威胁仍是7月初主要政策风险","summary":"特朗普威胁对征收数字服务税的欧洲国家加征100%关税，美欧谈判在7月4日前仍有升级风险。","investment_angle":"短线关注大型科技平台、欧洲出口商、云服务和跨境电商的事件驱动波动。","risk_or_hedge":"关税headline可能压制风险偏好，科技巨头和欧洲资产需要防范跳空。","assets":"美股科技巨头、欧洲股市、美元、关税敏感出口","horizon":"短期","confidence":"中高","source":"Guardian","url":"https://www.theguardian.com/us-news/2026/jun/27/trump-threatens-tariff-eu-countries-impose-digital-tax"},{"id":9,"date":"2026-07-01","category":"特朗普/能源政策","headline":"特朗普政府继续施压油气公司降价","summary":"Guardian称美国财政部长Bessent表示政府正在关注油气企业，呼应特朗普要求汽油降至2.50美元/加仑的表态。","investment_angle":"短线若汽油价格下行，可缓解通胀预期并支撑消费相关板块。","risk_or_hedge":"行政施压会提高油气股政策折价；若油价由地缘或供给冲击驱动，政策压价效果有限。","assets":"原油、炼油、油气股、通胀预期、消费股","horizon":"短期","confidence":"高","source":"Guardian","url":"https://www.theguardian.com/business/2026/jun/30/scott-bessent-oil-gas-companies-prices-warning"},{"id":10,"date":"2026-07-01","category":"国际/能源地缘","headline":"油价围绕伊朗谈判与供给风险波动","summary":"市场继续关注伊朗谈判、霍尔木兹风险和美国能源政策，原油价格仍是通胀和风险偏好的关键变量。","investment_angle":"能源、航运和通胀保护资产仍有事件驱动价值；油价回落有利于航空、消费和低毛利制造。","risk_or_hedge":"若中东局势再度升级，油价和通胀预期会重新压制风险资产估值。","assets":"布伦特原油、WTI、能源股、黄金、航空、化工","horizon":"短期","confidence":"中","source":"The Economic Times","url":"https://economictimes.indiatimes.com/markets/commodities/news/oil-prices-rise-as-iran-rules-out-direct-talks-with-us/articleshow/122196907.cms"}],"opportunities":["短线交易线索：AI芯片强势但分化加剧，优先观察订单确定、现金流强、估值仍可解释的龙头，不追高弱兑现概念股。","中长期产业趋势：AI算力、电力设备、液冷、HBM/先进封装、AI服务器合规追踪、企业级AI应用和网络安全仍是主线。","跨资产观察：若ADP就业偏弱带动利率下行，成长股可能获得短线支撑；若就业弱化转为盈利下修，应转向防守和现金流。"],"a_share_stocks":[{"code":"000725.SZ","name":"京东方A","theme":"AI先进封装/玻璃基载板/半导体显示","status":"观察","selection_score":"6.8/10","catalyst":"海外AI算力继续推动先进封装需求，国内玻璃基载板试验线进展受到资金关注。","fundamental_quality":"显示面板龙头，具备规模和制造能力；玻璃基封装载板仍处送样和验证阶段，尚未形成量产收入。","liquidity":"大市值高成交核心标的，机构和外资关注度较高，流动性满足机构级观察。","relative_strength":"前期涨幅较大且成交额居前，但今日半导体和算力硬件整体调整，相对强度需要重新确认。","valuation_risk_reward":"产业期权价值较高，但短线已反映较多预期；风险收益比取决于是否能缩量企稳和获得客户验证进展。","invalid_condition":"玻璃基进展低于预期、半导体硬件继续放量杀跌，或公司明确该业务量产节奏延后。","reason":"今日成交额居前，6月涨幅大且外资调研关注度高；公司投资者关系记录显示，板级玻璃基封装载板试验线已在2026年上半年实现全自动化设备通线，并向部分国内客户送样，映射AI算力芯片先进封装主线。","risk":"公司也明确该业务尚未实现批量生产和量产营收；今日半导体与算力硬件整体大幅调整，短线波动和获利回吐风险较高。"},{"code":"600988.SH","name":"赤峰黄金","theme":"贵金属避险/美元与实际利率回落","status":"观察","selection_score":"7.2/10","catalyst":"弱市资金切向避险资产，贵金属板块逆势走强，海外就业偏弱和实际利率预期变化形成催化。","fundamental_quality":"一季报归母净利润同比增长104.43%，金价上行对盈利弹性较直接。","liquidity":"板块核心活跃标的之一，短线流动性较好，但涨停后交易拥挤度上升。","relative_strength":"大盘和科技成长大幅回撤时逆势走强，短线相对强度突出。","valuation_risk_reward":"赔率取决于金价能否延续和板块承接，涨停后不适合无条件追高，适合观察回落承接。","invalid_condition":"国际金价转弱、美元或实际利率反弹，或贵金属板块高开低走并放量分化。","reason":"7月2日贵金属板块逆势走强，赤峰黄金等多股涨停；公司2026年一季报显示归母净利润同比增长104.43%，黄金价格上行对业绩弹性较直接。","risk":"黄金股短线已被避险资金集中推动，若美元或美债收益率反弹、金价回落，股价可能快速回撤。"},{"code":"600900.SH","name":"长江电力","theme":"电力防守/AI数据中心电力约束/高股息","status":"可考虑","selection_score":"7.5/10","catalyst":"A股风险偏好下降，公用事业资金净流入；海外AI数据中心电力约束强化电力资产战略位置。","fundamental_quality":"水电龙头，现金流稳定，高股息和防守属性较突出。","liquidity":"大市值核心资产，成交和机构承接能力较强，适合弱市中的稳健观察。","relative_strength":"在科技成长集中杀估值时，公用事业相对抗跌，风格上更偏防守。","valuation_risk_reward":"上行弹性低于科技股，但回撤可控性较好，更适合配置型观察而非短线爆发。","invalid_condition":"公用事业资金流转负、指数修复后资金快速回流高弹性科技，或来水/电价政策出现不利变化。","reason":"今日A股大跌中电力板块相对抗跌，海外AI数据中心电力约束继续强化；长江电力偏稳定现金流和高股息属性，适合作为AI算力高波动阶段的防守型电力观察标的。","risk":"水电来水、电价政策和估值位置会影响收益弹性；它不是高弹性AI题材股，更适合中低波动配置观察。"}],"hedges":["控制高估值AI链条集中度，尤其是二季度涨幅过大的半导体和AI基础设施标的。","保留现金或短久期资产，应对Warsh式沟通带来的利率和美债波动。","对特朗普数字税关税、能源价格干预、AI出口管制相关持仓设置事件前仓位上限。","能源和黄金可用于地缘与通胀反复的对冲，但避免在单日消息高点追涨。"],"watchlist":["未来24-72小时：7月4日前美欧数字税和关税谈判是否升级。","未来24-72小时：美国非农就业、ADP偏弱是否被官方就业数据确认。","未来24-72小时：Warsh和美联储官员是否继续淡化前瞻指引或释放偏鹰信号。","未来24-72小时：AI半导体二季度强势后是否出现获利了结和板块轮动。","未来24-72小时：台湾AI服务器走私调查是否扩散到更多供应链公司。","未来一周：Google之后，Microsoft、Amazon等云厂商是否披露更强的数据中心电力和排放压力。"]}</script>
+  <script>
+    const brief = JSON.parse(document.getElementById("briefData").textContent);
+    const cardsEl = document.getElementById("cards");
+    const filtersEl = document.getElementById("categoryFilters");
+    const searchInput = document.getElementById("searchInput");
+    const resultCount = document.getElementById("resultCount");
+    const emptyState = document.getElementById("emptyState");
+    let activeCategory = "全部";
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#39;");
+    }
+
+    function mainCategory(category) {
+      return String(category ?? "").split("/")[0] || "其他";
+    }
+
+    function splitAssets(value) {
+      return String(value ?? "")
+        .split(/[、,，]/)
+        .map((item) => item.trim())
+        .filter(Boolean);
+    }
+
+    function renderLists() {
+      const groups = [
+        ["opportunities", brief.opportunities],
+        ["hedges", brief.hedges],
+        ["watchlist", brief.watchlist]
+      ];
+      for (const [id, values] of groups) {
+        document.getElementById(id).innerHTML = values
+          .map((value) => "<li>" + escapeHtml(value) + "</li>")
+          .join("");
+      }
+    }
+
+    function renderAshareStocks() {
+      const stocks = Array.isArray(brief.a_share_stocks) ? brief.a_share_stocks : [];
+      const panel = document.getElementById("aSharePanel");
+      const container = document.getElementById("aShareStocks");
+      if (!stocks.length) {
+        panel.style.display = "none";
+        container.innerHTML = "";
+        return;
+      }
+
+      panel.style.display = "block";
+      container.innerHTML = stocks.map((stock) => {
+        const criteria = [
+          ["催化剂", stock.catalyst],
+          ["基本面", stock.fundamental_quality],
+          ["流动性", stock.liquidity],
+          ["相对强度", stock.relative_strength],
+          ["估值/风险收益", stock.valuation_risk_reward],
+          ["失效条件", stock.invalid_condition]
+        ].filter(([, value]) => value).map(([label, value]) =>
+          '<p class="stock-field"><strong>' + escapeHtml(label) + '：</strong>' + escapeHtml(value) + '</p>'
+        ).join("");
+        return '<article class="stock-card">' +
+          '<div class="stock-title">' +
+            '<div class="stock-name">' + escapeHtml(stock.name) + '</div>' +
+            '<div class="stock-code">' + escapeHtml(stock.code) + '</div>' +
+          '</div>' +
+          '<span class="stock-status">' + escapeHtml(stock.status) + '</span>' +
+          (stock.selection_score ? '<span class="stock-score">' + escapeHtml(stock.selection_score) + '</span>' : '') +
+          '<p class="stock-field"><strong>主线：</strong>' + escapeHtml(stock.theme) + '</p>' +
+          '<p class="stock-field"><strong>逻辑：</strong>' + escapeHtml(stock.reason) + '</p>' +
+          (criteria ? '<div class="stock-criteria">' + criteria + '</div>' : '') +
+          '<p class="stock-field"><strong>风险：</strong>' + escapeHtml(stock.risk) + '</p>' +
+        '</article>';
+      }).join("");
+    }
+
+    function renderFilters() {
+      const categories = ["全部", ...new Set(brief.items.map((item) => mainCategory(item.category)))];
+      filtersEl.innerHTML = categories
+        .map((category) => {
+          const active = category === activeCategory ? " active" : "";
+          return '<button type="button" class="filter-btn' + active + '" data-category="' + escapeHtml(category) + '">' + escapeHtml(category) + '</button>';
+        })
+        .join("") + '<button type="button" id="resetBtn">重置</button>';
+
+      for (const button of filtersEl.querySelectorAll(".filter-btn")) {
+        button.addEventListener("click", () => {
+          activeCategory = button.dataset.category;
+          renderFilters();
+          renderCards();
+        });
+      }
+
+      document.getElementById("resetBtn").addEventListener("click", () => {
+        activeCategory = "全部";
+        searchInput.value = "";
+        renderFilters();
+        renderCards();
+      });
+    }
+
+    function matchesSearch(item, query) {
+      if (!query) return true;
+      const haystack = [
+        item.headline,
+        item.summary,
+        item.assets,
+        item.investment_angle,
+        item.risk_or_hedge,
+        item.source,
+        item.category
+      ].join(" ").toLowerCase();
+      return haystack.includes(query.toLowerCase());
+    }
+
+    function renderCards() {
+      const query = searchInput.value.trim();
+      const filtered = brief.items.filter((item) => {
+        const categoryOk = activeCategory === "全部" || mainCategory(item.category) === activeCategory;
+        return categoryOk && matchesSearch(item, query);
+      });
+
+      cardsEl.innerHTML = filtered.map((item) => {
+        const assets = splitAssets(item.assets).map((asset) => '<span class="asset-chip">' + escapeHtml(asset) + '</span>').join("");
+        return '<article class="card">' +
+          '<div class="card-head">' +
+            '<div><div class="id">#' + escapeHtml(item.id) + '</div><span class="category">' + escapeHtml(item.category) + '</span></div>' +
+            '<span class="date">' + escapeHtml(item.date) + '</span>' +
+          '</div>' +
+          '<h3>' + escapeHtml(item.headline) + '</h3>' +
+          '<p class="summary">' + escapeHtml(item.summary) + '</p>' +
+          '<div class="field"><span class="field-label">可能影响资产/行业</span><div class="assets">' + assets + '</div></div>' +
+          '<div class="field"><span class="field-label">投资观察</span><div class="field-value">' + escapeHtml(item.investment_angle) + '</div></div>' +
+          '<div class="field"><span class="field-label">避险/风险控制</span><div class="field-value">' + escapeHtml(item.risk_or_hedge) + '</div></div>' +
+          '<div class="card-foot">' +
+            '<span class="badge confidence">可信度：' + escapeHtml(item.confidence) + '</span>' +
+            '<span class="badge horizon">' + escapeHtml(item.horizon) + '</span>' +
+            '<a class="source" href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(item.source) + '</a>' +
+          '</div>' +
+        '</article>';
+      }).join("");
+
+      emptyState.style.display = filtered.length ? "none" : "block";
+      resultCount.textContent = "显示 " + filtered.length + " / " + brief.items.length + " 条";
+    }
+
+    searchInput.addEventListener("input", renderCards);
+    renderLists();
+    renderAshareStocks();
+    renderFilters();
+    renderCards();
+  </script>
+</body>
+</html>

@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A股收盘复盘与明日观察 | 2026-07-02</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --panel: #ffffff;
+      --soft: #f1f5f9;
+      --text: #172033;
+      --muted: #5f6b7a;
+      --line: #dde3ea;
+      --red: #b42318;
+      --green: #15803d;
+      --blue: #2563eb;
+      --amber: #b45309;
+      --purple: #6d28d9;
+      --shadow: 0 10px 30px rgba(25, 32, 45, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.5;
+    }
+
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .page {
+      width: min(1440px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 24px 0 40px;
+    }
+
+    .hero,
+    .panel,
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 18px;
+      align-items: start;
+      padding: 22px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 26px;
+      line-height: 1.25;
+      letter-spacing: 0;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .risk {
+      border-color: #fecaca;
+      background: #fff1f2;
+      color: var(--red);
+    }
+
+    .stance {
+      margin: 14px 0 0;
+      max-width: 980px;
+      color: #303a49;
+      font-size: 15px;
+    }
+
+    .score {
+      min-width: 174px;
+      padding: 14px;
+      border-radius: 8px;
+      border: 1px solid #fed7aa;
+      background: #fff7ed;
+      text-align: center;
+    }
+
+    .score span {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .score strong {
+      display: block;
+      margin-top: 4px;
+      color: var(--amber);
+      font-size: 24px;
+      line-height: 1.2;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 360px;
+      gap: 18px;
+      margin-top: 18px;
+      align-items: start;
+    }
+
+    .main,
+    .side {
+      display: grid;
+      gap: 14px;
+    }
+
+    .panel {
+      padding: 16px;
+    }
+
+    .panel h2 {
+      margin: 0 0 12px;
+      font-size: 18px;
+      line-height: 1.3;
+    }
+
+    .overview {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .metric {
+      min-height: 82px;
+      padding: 12px;
+      border-radius: 8px;
+      background: var(--soft);
+      border: 1px solid #e7edf5;
+    }
+
+    .metric span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .metric strong {
+      display: block;
+      margin-top: 6px;
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.35;
+    }
+
+    .theme-grid,
+    .stock-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .card {
+      padding: 14px;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      line-height: 1.35;
+    }
+
+    .card p,
+    .list li {
+      color: #334155;
+      font-size: 13px;
+    }
+
+    .card p {
+      margin: 8px 0 0;
+    }
+
+    .stock-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: flex-start;
+      margin-bottom: 8px;
+    }
+
+    .stock-code {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .status {
+      background: #eef2ff;
+      color: #3730a3;
+      border-color: #c7d2fe;
+    }
+
+    .score-badge {
+      border-color: #bbf7d0;
+      background: #f0fdf4;
+      color: var(--green);
+    }
+
+    .stock-criteria {
+      display: grid;
+      gap: 7px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #edf2f7;
+    }
+
+    .criterion {
+      margin: 0;
+      color: #334155;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .criterion strong {
+      color: #64748b;
+    }
+
+    .list {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .list li {
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #edf2f7;
+      background: #f8fafc;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .disclaimer {
+      margin-top: 18px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #713f12;
+      font-size: 13px;
+    }
+
+    @media (max-width: 1100px) {
+      .grid { grid-template-columns: 1fr; }
+      .side { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .overview { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .theme-grid,
+      .stock-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 760px) {
+      .page { width: min(100% - 20px, 740px); padding-top: 12px; }
+      .hero,
+      .side,
+      .two-col { grid-template-columns: 1fr; }
+      h1 { font-size: 22px; }
+      .overview { grid-template-columns: 1fr; }
+      .score { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div>
+        <h1>A股收盘复盘与明日观察</h1>
+        <div class="meta">
+          <span class="badge">2026-07-02</span>
+          <span class="badge">北京时间</span>
+          <span class="badge">生成：2026/07/02 22:33</span>
+        </div>
+        <p class="stance">今日A股低开低走，科技成长主线集中杀估值，资金转向贵金属、公用事业、创新药和人形机器人等防守或事件驱动方向。明日重点不是急着抄底算力和半导体，而是观察核心赛道是否缩量止跌，以及逆势板块是否有持续性。</p>
+      </div>
+      <div class="score">
+        <span>市场风险等级</span>
+        <strong>偏高</strong>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="main">
+        <section class="panel">
+          <h2>今日A股收盘概览</h2>
+          <div class="overview" id="overview"></div>
+        </section>
+
+        <section class="panel">
+          <h2>今日最强主线</h2>
+          <div class="theme-grid" id="strongThemes"></div>
+        </section>
+
+        <section class="panel">
+          <h2>今日最弱方向</h2>
+          <div class="theme-grid" id="weakThemes"></div>
+        </section>
+
+        <section class="panel">
+          <h2>明日重点关注个股</h2>
+          <div class="stock-grid" id="watchStocks"></div>
+        </section>
+      </div>
+
+      <aside class="side">
+        <section class="panel">
+          <h2>国内与国际驱动</h2>
+          <div class="two-col">
+            <ul class="list" id="domesticDrivers"></ul>
+            <ul class="list" id="internationalDrivers"></ul>
+          </div>
+        </section>
+        <section class="panel">
+          <h2>明日重点事件</h2>
+          <ul class="list" id="tomorrowEvents"></ul>
+        </section>
+        <section class="panel">
+          <h2>风险控制建议</h2>
+          <ul class="list" id="riskControls"></ul>
+        </section>
+      </aside>
+    </section>
+
+    <p class="disclaimer">以上为公开资讯整理和市场情景分析，不构成个性化投资建议，不保证收益，也不替代你的风险判断。</p>
+  </main>
+
+  <script type="application/json" id="closeData">{"brief_date":"2026-07-02","timezone":"北京时间","title":"A股收盘复盘与明日观察","risk_level":"偏高","stance":"今日A股低开低走，科技成长主线集中杀估值，资金转向贵金属、公用事业、创新药和人形机器人等防守或事件驱动方向。明日重点不是急着抄底算力和半导体，而是观察核心赛道是否缩量止跌，以及逆势板块是否有持续性。","market_overview":{"date":"2026-07-02","shanghai":"4028.90，跌2.03%","shenzhen":"15498.81，跌3.85%","chinext":"4017.27，跌5.71%","star50":"跌7.70%","turnover":"约3.45万亿元，较上一交易日缩量约2095亿元","breadth":"超3100只个股下跌","source":"财联社/东方财富/新浪财经","url":"https://finance.eastmoney.com/a/202607023791948863.html"},"strong_themes":[{"name":"贵金属","summary":"赤峰黄金、招金黄金等涨停，资金在科技股大幅调整时转向避险资产。","driver":"美国就业数据偏弱、美元和美债预期波动，叠加市场避险情绪升温。","url":"https://www.stcn.com/article/detail/3994209.html"},{"name":"公用事业/电力","summary":"公用事业主力资金净流入居前，成为弱市中的防守方向。","driver":"A股风险偏好下降，同时AI数据中心电力约束强化电力资产的中长期关注度。","url":"https://www.stcn.com/article/detail/3995626.html"},{"name":"人形机器人","summary":"福莱新材2连板、锋龙股份3天2板，机器人概念逆势活跃。","driver":"科技主线内部从高位算力硬件切换到事件驱动和低位分支。","url":"https://finance.eastmoney.com/a/202607023791948863.html"}],"weak_themes":[{"name":"算力硬件","summary":"东山精密、兆易创新、光迅科技等跌停或大跌，AI硬件出现集中获利了结。","risk":"前期涨幅较大，估值和拥挤度偏高，短线需要先看缩量止跌。"},{"name":"半导体设备/存储芯片","summary":"北方华创、金海通跌停，中科飞测、富创精密等大幅调整。","risk":"机构卖出和板块负反馈可能延续，暂不宜用情绪化方式抄底。"},{"name":"光刻机/玻璃基板","summary":"科技细分方向跟随半导体风险偏好回落。","risk":"产业逻辑仍在，但短线交易结构明显转弱。"}],"drivers":{"domestic":["前期AI、半导体、算力硬件涨幅较大，今日集中回撤，市场进入业绩和估值再校准阶段。","资金从高弹性科技切向贵金属、公用事业、医药和部分机器人分支。","中报预增线开始活跃，后续需关注业绩兑现能力。"],"international":["美国ADP就业偏弱使市场重新定价经济韧性和利率路径。","美债收益率、美元和黄金价格的变化会继续影响A股贵金属和成长股风格。","美伊谈判和油价波动仍是通胀预期的重要变量。"]},"market_mood":{"level":"偏高","summary":"市场处于高波动和风格切换阶段，科技主线不是逻辑失效，而是短线拥挤交易集中去风险。"},"watch_stocks":[{"code":"600988.SH","name":"赤峰黄金","theme":"贵金属避险/金价弹性","status":"观察","selection_score":"7.2/10","catalyst":"弱市资金切向避险资产，贵金属板块逆势涨停，海外就业偏弱与实际利率预期变化构成外部催化。","fundamental_quality":"一季报归母净利润同比增长104.43%，金价上行对盈利弹性较直接。","liquidity":"板块核心活跃标的之一，短线流动性较好，但涨停后交易拥挤度上升。","relative_strength":"大盘和科技成长大幅回撤时逆势涨停，短线相对强度突出。","valuation_risk_reward":"赔率取决于金价能否延续和板块承接，涨停后不适合无条件追高，适合观察回落承接。","invalid_condition":"国际金价转弱、美元/实际利率反弹，或贵金属板块高开低走并放量分化。","reason":"7月2日贵金属板块逆势走强，赤峰黄金等多股涨停；公司一季报显示归母净利润同比增长104.43%，黄金价格变化对业绩弹性较直接。","risk":"短线涨停后情绪较热，若美元或美债收益率反弹、金价回落，可能快速回撤。","trigger":"明日观察国际金价、美元指数、美债实际利率，以及贵金属板块是否继续放量承接。","sources":[{"name":"证券时报","url":"https://www.stcn.com/article/detail/3994209.html"},{"name":"东方财富","url":"https://wap.eastmoney.com/a/202604243717987896.html"}]},{"code":"600900.SH","name":"长江电力","theme":"公用事业防守/AI数据中心电力约束","status":"可考虑","selection_score":"7.5/10","catalyst":"A股风险偏好下降，公用事业资金净流入；海外AI数据中心电力约束强化电力资产的战略位置。","fundamental_quality":"水电龙头，现金流稳定，高股息和防守属性较突出。","liquidity":"大市值核心资产，成交和机构承接能力较强，适合弱市中的稳健观察。","relative_strength":"在科技成长集中杀估值时，公用事业相对抗跌，风格上更偏防守。","valuation_risk_reward":"上行弹性低于科技股，但回撤可控性较好；更适合配置型观察而非短线爆发。","invalid_condition":"公用事业资金流转负、指数修复后资金快速回流高弹性科技，或来水/电价政策出现不利变化。","reason":"今日公用事业主力资金净流入居前，弱市环境下稳定现金流和高股息资产相对占优；海外AI数据中心电力约束继续强化电力资产关注度。","risk":"水电来水、电价政策和估值位置会影响收益弹性；该股更偏防守，不是高弹性短炒标的。","trigger":"明日观察公用事业资金是否延续净流入，以及指数若继续弱势时防守资产能否保持相对强度。","sources":[{"name":"证券时报","url":"https://www.stcn.com/article/detail/3995626.html"}]},{"code":"605488.SH","name":"福莱新材","theme":"人形机器人/逆势连板","status":"风险较高","selection_score":"5.8/10","catalyst":"人形机器人在科技主线内部逆势活跃，连板带来短线情绪辨识度。","fundamental_quality":"当前更多体现主题交易和情绪溢价，基本面验证不足，需后续公告或订单支撑。","liquidity":"短线活跃度高，但连板后流动性质量取决于换手承接，波动可能显著放大。","relative_strength":"弱市中逆势连板，相对强度强，但也意味着筹码情绪化程度较高。","valuation_risk_reward":"赔率不清晰，胜率依赖情绪延续；只适合高风险观察，不适合作为稳健配置标的。","invalid_condition":"高开低走、放量长上影、机器人板块跟随不足，或连板断板后无承接。","reason":"人形机器人概念今日逆势活跃，福莱新材2连板，说明资金在科技主线内部寻找更独立的事件驱动分支。","risk":"连板后交易属性强，若明日不能继续承接，容易出现高波动回落；不适合追高。","trigger":"明日观察开盘承接、换手是否健康，以及机器人板块是否有更多个股跟随，而不是单点情绪炒作。","sources":[{"name":"财联社/东方财富","url":"https://finance.eastmoney.com/a/202607023791948863.html"}]}],"tomorrow_events":["美国就业数据、美债收益率和美元指数变化。","黄金价格能否延续反弹，贵金属板块是否出现分化。","半导体、算力硬件是否缩量止跌，还是继续负反馈。","公用事业、医药、机器人是否能承接从科技高位方向流出的资金。","中报预增公告是否继续扩散。"],"risk_controls":["不要急着抄底半导体和算力硬件，先看缩量止跌和核心标的承接。","强势股只做观察承接，不追情绪高点。","若指数继续放量下跌，优先降低短线仓位，保留现金。","个股结论只作为观察清单，不构成买卖指令。"],"disclaimer":"以上为公开资讯整理和市场情景分析，不构成个性化投资建议，不保证收益，也不替代你的风险判断。"}</script>
+  <script>
+    const closeBrief = JSON.parse(document.getElementById("closeData").textContent);
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#39;");
+    }
+
+    function renderList(id, values) {
+      document.getElementById(id).innerHTML = values
+        .map((value) => "<li>" + escapeHtml(value) + "</li>")
+        .join("");
+    }
+
+    function renderOverview() {
+      const overview = closeBrief.market_overview;
+      const rows = [
+        ["沪指", overview.shanghai],
+        ["深成指", overview.shenzhen],
+        ["创业板指", overview.chinext],
+        ["科创50", overview.star50],
+        ["成交额", overview.turnover],
+        ["涨跌家数", overview.breadth],
+        ["数据来源", overview.source],
+        ["复盘日期", overview.date]
+      ];
+      document.getElementById("overview").innerHTML = rows.map(([label, value]) =>
+        '<div class="metric"><span>' + escapeHtml(label) + '</span><strong>' + escapeHtml(value) + '</strong></div>'
+      ).join("");
+    }
+
+    function renderThemes(id, values, weak = false) {
+      document.getElementById(id).innerHTML = values.map((theme) => {
+        const detail = weak ? theme.risk : theme.driver;
+        const link = theme.url ? '<p><a href="' + escapeHtml(theme.url) + '" target="_blank" rel="noopener noreferrer">来源链接</a></p>' : "";
+        return '<article class="card">' +
+          '<h3>' + escapeHtml(theme.name) + '</h3>' +
+          '<p>' + escapeHtml(theme.summary) + '</p>' +
+          '<p><strong>' + (weak ? '风险：' : '驱动：') + '</strong>' + escapeHtml(detail) + '</p>' +
+          link +
+        '</article>';
+      }).join("");
+    }
+
+    function renderStocks() {
+      document.getElementById("watchStocks").innerHTML = closeBrief.watch_stocks.map((stock) => {
+        const links = (stock.sources || []).map((source) =>
+          '<a href="' + escapeHtml(source.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(source.name) + '</a>'
+        ).join(" / ");
+        const criteria = [
+          ["筛选评分", stock.selection_score],
+          ["催化剂", stock.catalyst],
+          ["基本面", stock.fundamental_quality],
+          ["流动性", stock.liquidity],
+          ["相对强度", stock.relative_strength],
+          ["估值/风险收益", stock.valuation_risk_reward],
+          ["失效条件", stock.invalid_condition]
+        ].filter(([, value]) => value).map(([label, value]) =>
+          '<p class="criterion"><strong>' + escapeHtml(label) + '：</strong>' + escapeHtml(value) + '</p>'
+        ).join("");
+        return '<article class="card">' +
+          '<div class="stock-head"><h3>' + escapeHtml(stock.name) + '</h3><span class="stock-code">' + escapeHtml(stock.code) + '</span></div>' +
+          '<span class="badge status">' + escapeHtml(stock.status) + '</span>' +
+          (stock.selection_score ? '<span class="badge score-badge">' + escapeHtml(stock.selection_score) + '</span>' : '') +
+          '<p><strong>主线：</strong>' + escapeHtml(stock.theme) + '</p>' +
+          '<p><strong>理由：</strong>' + escapeHtml(stock.reason) + '</p>' +
+          (criteria ? '<div class="stock-criteria">' + criteria + '</div>' : '') +
+          '<p><strong>风险：</strong>' + escapeHtml(stock.risk) + '</p>' +
+          '<p><strong>触发条件：</strong>' + escapeHtml(stock.trigger) + '</p>' +
+          '<p>' + links + '</p>' +
+        '</article>';
+      }).join("");
+    }
+
+    renderOverview();
+    renderThemes("strongThemes", closeBrief.strong_themes);
+    renderThemes("weakThemes", closeBrief.weak_themes, true);
+    renderStocks();
+    renderList("domesticDrivers", closeBrief.drivers.domestic);
+    renderList("internationalDrivers", closeBrief.drivers.international);
+    renderList("tomorrowEvents", closeBrief.tomorrow_events);
+    renderList("riskControls", closeBrief.risk_controls);
+  </script>
+</body>
+</html>
